@@ -330,17 +330,17 @@ img {
 }
 
 .skills-marquee {
-  --marquee-speed: 24s;
+  --marquee-speed: 38s;
+  --marquee-delay: 0s;
   overflow: hidden;
   padding: 0.35rem 0;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
-.skills-marquee--1 { --marquee-speed: 24s; }
-.skills-marquee--2 { --marquee-speed: 36s; }
-.skills-marquee--3 { --marquee-speed: 19s; }
-.skills-marquee--4 { --marquee-speed: 29s; }
+.skills-marquee--1 { --marquee-speed: 36s; --marquee-delay: 0s; }
+.skills-marquee--2 { --marquee-speed: 52s; --marquee-delay: -1.5s; }
+.skills-marquee--3 { --marquee-speed: 44s; --marquee-delay: -0.8s; }
 
 .skills-marquee--mobile {
   display: none;
@@ -349,7 +349,8 @@ img {
 .skills-track {
   display: flex;
   width: max-content;
-  animation: skills-scroll var(--marquee-speed) linear infinite;
+  will-change: transform;
+  animation: skills-scroll var(--marquee-speed) linear var(--marquee-delay) infinite;
 }
 
 .skills-track:has(li:hover) {
@@ -359,8 +360,8 @@ img {
 .skills-list {
   display: flex;
   flex-shrink: 0;
-  gap: 0.75rem;
-  padding-right: 0.75rem;
+  gap: 1rem;
+  padding-right: 1rem;
 }
 
 .skills-list li {
@@ -368,8 +369,9 @@ img {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-width: 3.25rem;
   min-height: 2.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.15rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   background-color: var(--surface);
@@ -402,10 +404,10 @@ img {
 
 @keyframes skills-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

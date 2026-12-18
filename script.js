@@ -150,6 +150,42 @@ const skillsMarquees = Array.from(document.querySelectorAll(".skills-marquee"));
 
 if (skillsSource && skillsMarquees.length > 0) {
   const baseItems = Array.from(skillsSource.children).map((item) => item.cloneNode(true));
+  let cloneUid = 0;
+
+  // Ensure cloned inline SVGs with internal <mask>/<filter>/<gradient> IDs stay unique
+  function cloneSkillItem(item) {
+    const clone = item.cloneNode(true);
+    const idNodes = clone.querySelectorAll("[id]");
+    if (idNodes.length === 0) return clone;
+
+    cloneUid += 1;
+    const suffix = `-c${cloneUid}`;
+    const idMap = new Map();
+
+    idNodes.forEach((node) => {
+      const oldId = node.getAttribute("id");
+      if (oldId) {
+        const newId = `${oldId}${suffix}`;
+        idMap.set(oldId, newId);
+        node.setAttribute("id", newId);
+      }
+    });
+
+    clone.querySelectorAll("*").forEach((el) => {
+      for (const attr of Array.from(el.attributes)) {
+        if (!attr.value.includes("url(#")) continue;
+        let updated = attr.value;
+        idMap.forEach((newId, oldId) => {
+          updated = updated.replaceAll(`url(#${oldId})`, `url(#${newId})`);
+        });
+        if (updated !== attr.value) {
+          el.setAttribute(attr.name, updated);
+        }
+      }
+    });
+
+    return clone;
+  }
 
   function buildMarquee(marquee) {
     if (marquee.dataset.built === "true" || marquee.offsetWidth === 0 || baseItems.length === 0) {
@@ -166,13 +202,13 @@ if (skillsSource && skillsMarquees.length > 0) {
     if (!list) {
       list = document.createElement("ul");
       list.className = "skills-list";
-      rotated.forEach((item) => list.appendChild(item.cloneNode(true)));
+      rotated.forEach((item) => list.appendChild(cloneSkillItem(item)));
       track.appendChild(list);
     }
 
     while (list.offsetWidth < marquee.offsetWidth) {
       rotated.forEach((item) => {
-        const extra = item.cloneNode(true);
+        const extra = cloneSkillItem(item);
         extra.setAttribute("aria-hidden", "true");
         list.appendChild(extra);
       });
@@ -180,6 +216,10 @@ if (skillsSource && skillsMarquees.length > 0) {
 
     const trackClone = list.cloneNode(true);
     trackClone.setAttribute("aria-hidden", "true");
+    trackClone.querySelectorAll("li").forEach((li) => {
+      const fresh = cloneSkillItem(li);
+      li.replaceWith(fresh);
+    });
     track.appendChild(trackClone);
     marquee.dataset.built = "true";
   }
