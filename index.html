@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Shantanu Beniwal" />
+  <title>Shantanu Beniwal — Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Shantanu Beniwal</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        &#9776;
+      </button>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="section hero">
+      <div class="container">
+        <p class="eyebrow">Hello, I'm</p>
+        <h1>Shantanu Beniwal</h1>
+        <p class="tagline">Web Developer &amp; Software Devloper</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div class="about-image">
+            <!-- Replace with your own photo: <img src="assets/profile.jpg" alt="Shantanu Beniwal" /> -->
+            <div class="placeholder-box">Profile Image</div>
+          </div>
+          <div class="about-content">
+            <p>
+              [Write a short bio here: who you are, what you build, and what you're focused on.]
+            </p>
+            <p>
+              [Add a second paragraph about your background, interests, or experience.]
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Skills</h2>
+        <ul class="skills-list">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+          <li>[Skill 4]</li>
+          <li>[Skill 5]</li>
+          <li>[Skill 6]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="placeholder-box">Project Thumbnail</div>
+            <h3>[Project Title 1]</h3>
+            <p>[Brief description of what this project does and what tools you used.]</p>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Source Code</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="placeholder-box">Project Thumbnail</div>
+            <h3>[Project Title 2]</h3>
+            <p>[Brief description of what this project does and what tools you used.]</p>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Source Code</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="placeholder-box">Project Thumbnail</div>
+            <h3>[Project Title 3]</h3>
+            <p>[Brief description of what this project does and what tools you used.]</p>
+            <div class="project-links">
+              <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="#" target="_blank" rel="noopener noreferrer">Source Code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>[Optional message — e.g., Feel free to reach out via email or the form below.]</p>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <ul class="social-links">
+          <li><a href="mailto:you@example.com">Email</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Shantanu Beniwal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
