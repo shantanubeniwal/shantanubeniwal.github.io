@@ -22,7 +22,7 @@ if (navToggle && siteNav) {
   });
 }
 
-const themeToggle = document.querySelector(".theme-toggle");
+const themeToggle = document.getElementById("checkbox");
 const rootEl = document.documentElement;
 const savedTheme = localStorage.getItem("portfolio-theme");
 
@@ -30,21 +30,25 @@ if (savedTheme === "light" || savedTheme === "dark") {
   rootEl.setAttribute("data-theme", savedTheme);
 }
 
-function syncThemeButton() {
+function syncThemeSwitch() {
   if (!themeToggle) return;
-  const isDark = rootEl.getAttribute("data-theme") !== "light";
-  themeToggle.textContent = isDark ? "Light" : "Dark";
-  themeToggle.setAttribute("aria-pressed", String(isDark));
+  const isLight = rootEl.getAttribute("data-theme") === "light";
+  themeToggle.checked = isLight;
 }
 
-syncThemeButton();
+syncThemeSwitch();
+
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    rootEl.classList.add("theme-ready");
+  });
+});
 
 if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const nextTheme = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+  themeToggle.addEventListener("change", () => {
+    const nextTheme = themeToggle.checked ? "light" : "dark";
     rootEl.setAttribute("data-theme", nextTheme);
     localStorage.setItem("portfolio-theme", nextTheme);
-    syncThemeButton();
   });
 }
 

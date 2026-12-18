@@ -91,30 +91,132 @@ img {
   font-weight: 700;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .nav-controls {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.theme-toggle,
-.nav-toggle {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 0.3rem 0.65rem;
-  cursor: pointer;
-  font: inherit;
-}
-
-.site-nav ul {
-  display: flex;
-  gap: 1.5rem;
+  gap: 0.65rem;
 }
 
 .nav-toggle {
   display: none;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.55rem;
+  line-height: 1.1;
+  cursor: pointer;
+  font: inherit;
   font-size: 1.1rem;
+}
+
+/* From Uiverse.io by JustCode14 (scaled & aligned to header) */
+.switch {
+  font-size: 12px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 4em;
+  height: 2.2em;
+  border-radius: 999px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #18181b;
+  border: 1px solid var(--border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.2em;
+  width: 1.2em;
+  border-radius: 50%;
+  left: 0.42em;
+  top: 50%;
+  margin-top: -0.6em;
+  transition: transform 0.4s cubic-bezier(0.81, -0.04, 0.38, 1.5), box-shadow 0.4s ease;
+  box-shadow: inset 0.45em -0.22em 0 0 #f4f4f5;
+}
+
+.switch input:checked + .slider {
+  background-color: #0ea5e9;
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(1.8em);
+  box-shadow: inset 1em -0.25em 0 1em #ffcf48;
+}
+
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.star {
+  background-color: #f4f4f5;
+  border-radius: 50%;
+  position: absolute;
+  width: 0.28em;
+  height: 0.28em;
+  transition: opacity 0.4s ease;
+}
+
+.star_1 {
+  left: 2.5em;
+  top: 0.5em;
+}
+
+.star_2 {
+  left: 2.2em;
+  top: 1.2em;
+}
+
+.star_3 {
+  left: 3em;
+  top: 0.9em;
+}
+
+.switch input:checked ~ .slider .star {
+  opacity: 0;
+}
+
+.cloud {
+  width: 3.5em;
+  position: absolute;
+  bottom: -1.4em;
+  left: -1.1em;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.switch input:checked ~ .slider .cloud {
+  opacity: 1;
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 /* Hero */
@@ -263,8 +365,15 @@ img {
 
 /* Responsive Navigation & Grid */
 @media (max-width: 700px) {
+  .nav-right {
+    gap: 0;
+  }
+
   .nav-toggle {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26.4px;
   }
 
   .site-nav {
@@ -284,10 +393,42 @@ img {
 
   .site-nav ul {
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.75rem;
   }
 
   .about-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Smooth 0.4s theme transition synced with toggle switch */
+:root.theme-ready body,
+:root.theme-ready .site-header,
+:root.theme-ready .section,
+:root.theme-ready .nav-toggle,
+:root.theme-ready .btn,
+:root.theme-ready .skills-list li,
+:root.theme-ready .project-card,
+:root.theme-ready .form-group input,
+:root.theme-ready .form-group textarea,
+:root.theme-ready .placeholder-box,
+:root.theme-ready .site-nav,
+:root.theme-ready .eyebrow,
+:root.theme-ready .tagline,
+:root.theme-ready .form-status,
+:root.theme-ready .site-footer {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
