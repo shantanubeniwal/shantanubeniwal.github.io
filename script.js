@@ -149,6 +149,23 @@ const skillsSource = document.getElementById("skills-source");
 const skillsMarquees = Array.from(document.querySelectorAll(".skills-marquee"));
 
 if (skillsSource && skillsMarquees.length > 0) {
+  // Extract skill name from <title> / data-name / text for instant CSS hover labels
+  Array.from(skillsSource.children).forEach((item) => {
+    const titleEl = item.querySelector("svg title");
+    const name =
+      item.getAttribute("data-name") ||
+      titleEl?.textContent?.trim() ||
+      item.textContent.trim();
+
+    if (name) {
+      item.setAttribute("data-name", name);
+      item.setAttribute("aria-label", name);
+    }
+    if (titleEl) {
+      titleEl.remove();
+    }
+  });
+
   const baseItems = Array.from(skillsSource.children).map((item) => item.cloneNode(true));
   let cloneUid = 0;
 
@@ -222,6 +239,21 @@ if (skillsSource && skillsMarquees.length > 0) {
     });
     track.appendChild(trackClone);
     marquee.dataset.built = "true";
+
+    // Explicit hover handlers so pausing and name label work across all rows & browsers
+    track.querySelectorAll("li").forEach((li) => {
+      li.addEventListener("mouseenter", () => {
+        track.classList.add("is-paused");
+        marquee.classList.add("is-active");
+        li.classList.add("is-hovered");
+      });
+
+      li.addEventListener("mouseleave", () => {
+        track.classList.remove("is-paused");
+        marquee.classList.remove("is-active");
+        li.classList.remove("is-hovered");
+      });
+    });
   }
 
   function syncSkillsMarquees() {
