@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal portfolio of Shantanu Beniwal" />
+  <meta name="description" content="Portfolio of Shantanu Beniwal — Java Backend &amp; Full-Stack Web Development" />
   <title>Shantanu Beniwal — Portfolio</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -12,9 +12,14 @@
   <header class="site-header">
     <div class="container nav-wrapper">
       <a href="#hero" class="logo">Shantanu Beniwal</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        &#9776;
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="true">
+          Light
+        </button>
+        <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          &#9776;
+        </button>
+      </div>
       <nav class="site-nav" aria-label="Primary Navigation">
         <ul>
           <li><a href="#about">About</a></li>
@@ -27,12 +32,12 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section id="hero" class="section hero">
       <div class="container">
-        <p class="eyebrow">Hello, I'm</p>
+        <p class="eyebrow">NIT Srinagar &bull; B.Tech Mechanical Engineering (2027)</p>
         <h1>Shantanu Beniwal</h1>
-        <p class="tagline">Web Developer &amp; Software Devloper</p>
+        <p class="tagline">Software Developer (Java &amp; Spring Boot)</p>
         <div class="hero-actions">
           <a href="#projects" class="btn">View Projects</a>
           <a href="#contact" class="btn btn-outline">Contact Me</a>
@@ -40,85 +45,92 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section id="about" class="section">
       <div class="container">
         <h2>About Me</h2>
         <div class="about-grid">
           <div class="about-image">
-            <!-- Replace with your own photo: <img src="assets/profile.jpg" alt="Shantanu Beniwal" /> -->
-            <div class="placeholder-box">Profile Image</div>
+            <div class="placeholder-box">Add <code>assets/profile.jpg</code></div>
           </div>
           <div class="about-content">
             <p>
-              [Write a short bio here: who you are, what you build, and what you're focused on.]
+              I am a final-year B.Tech Mechanical Engineering student at NIT Srinagar (CGPA 8.24/10)
+              building backend-driven web applications with Java, Spring Boot, SQL, and vanilla JavaScript.
             </p>
             <p>
-              [Add a second paragraph about your background, interests, or experience.]
+              I focus on backend architecture and problem solving, with 300+ DSA problems solved in Java
+              on LeetCode and hands-on experience building full-stack web applications.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Skills -->
     <section id="skills" class="section">
       <div class="container">
         <h2>Skills</h2>
         <ul class="skills-list">
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>JavaScript</li>
-          <li>[Skill 4]</li>
-          <li>[Skill 5]</li>
-          <li>[Skill 6]</li>
+          <li>Java (17/25)</li>
+          <li>Spring Boot &amp; JPA</li>
+          <li>SQL &amp; MySQL</li>
+          <li>HTML5 &amp; CSS3</li>
+          <li>JavaScript (ES6+)</li>
+          <li>Git &amp; GitHub</li>
+          <li>Data Structures &amp; Algorithms</li>
         </ul>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects -->
     <section id="projects" class="section">
       <div class="container">
         <h2>Projects</h2>
         <div class="projects-grid">
           <article class="project-card">
-            <div class="placeholder-box">Project Thumbnail</div>
-            <h3>[Project Title 1]</h3>
-            <p>[Brief description of what this project does and what tools you used.]</p>
+            <div class="placeholder-box">Task Bridge</div>
+            <h3>Task Bridge</h3>
+            <p>
+              Full-stack task management app pairing a vanilla HTML/CSS/JS Fetch API client with a
+              Spring Boot, Spring Data JPA, and MySQL REST backend.
+            </p>
             <div class="project-links">
-              <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
-              <a href="#" target="_blank" rel="noopener noreferrer">Source Code</a>
+              <a href="https://github.com/shantanubeniwal/task-bridge" target="_blank" rel="noopener noreferrer">Source Code</a>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="placeholder-box">Project Thumbnail</div>
-            <h3>[Project Title 2]</h3>
-            <p>[Brief description of what this project does and what tools you used.]</p>
+            <div class="placeholder-box">Civic Connect</div>
+            <h3>Civic Connect</h3>
+            <p>
+              Civic issue reporting platform with geolocation, role-based access control, and client-side
+              PDF report generation.
+            </p>
             <div class="project-links">
-              <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
-              <a href="#" target="_blank" rel="noopener noreferrer">Source Code</a>
+              <a href="https://github.com/shantanubeniwal/CivicConnect-main" target="_blank" rel="noopener noreferrer">Source Code</a>
             </div>
           </article>
 
           <article class="project-card">
-            <div class="placeholder-box">Project Thumbnail</div>
-            <h3>[Project Title 3]</h3>
-            <p>[Brief description of what this project does and what tools you used.]</p>
+            <div class="placeholder-box">Live Weather</div>
+            <h3>Live Weather</h3>
+            <p>
+              [Add a brief description of the Live Weather application and the technologies used.]
+            </p>
             <div class="project-links">
-              <a href="#" target="_blank" rel="noopener noreferrer">Live Demo</a>
-              <a href="#" target="_blank" rel="noopener noreferrer">Source Code</a>
+              <a href="https://github.com/shantanubeniwal/live-weather" target="_blank" rel="noopener noreferrer">Source Code</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section id="contact" class="section">
       <div class="container">
         <h2>Contact</h2>
-        <p>[Optional message — e.g., Feel free to reach out via email or the form below.]</p>
+        <p>Open to SDE-1 and Java backend developer opportunities.</p>
 
         <form class="contact-form" action="#" method="post">
           <div class="form-group">
@@ -134,12 +146,13 @@
             <textarea id="message" name="message" rows="5" required></textarea>
           </div>
           <button type="submit" class="btn">Send Message</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
 
         <ul class="social-links">
-          <li><a href="mailto:you@example.com">Email</a></li>
-          <li><a href="#" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="mailto:shantanubeniwal@example.com">Email</a></li>
+          <li><a href="https://github.com/shantanubeniwal" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://leetcode.com/u/shantanubeniwal/" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
         </ul>
       </div>
     </section>

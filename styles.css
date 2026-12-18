@@ -7,14 +7,26 @@
   padding: 0;
 }
 
-:root {
-  --bg: #ffffff;
-  --text: #1a1a1a;
-  --muted: #555555;
-  --border: #dddddd;
-  --surface: #f5f5f5;
-  --accent: #111111;
+:root,
+:root[data-theme="dark"] {
+  --bg: #09090b;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #27272a;
+  --surface: #121215;
+  --accent: #f4f4f5;
+  --accent-contrast: #09090b;
   --max-width: 1000px;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #18181b;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --surface: #f4f4f5;
+  --accent: #18181b;
+  --accent-contrast: #ffffff;
 }
 
 html {
@@ -64,6 +76,7 @@ img {
   position: sticky;
   top: 0;
   background-color: var(--bg);
+  z-index: 10;
 }
 
 .nav-wrapper {
@@ -71,10 +84,27 @@ img {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 0;
+  gap: 1rem;
 }
 
 .logo {
   font-weight: 700;
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle,
+.nav-toggle {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.65rem;
+  cursor: pointer;
+  font: inherit;
 }
 
 .site-nav ul {
@@ -84,16 +114,17 @@ img {
 
 .nav-toggle {
   display: none;
-  background: none;
-  border: 1px solid var(--border);
-  padding: 0.25rem 0.5rem;
-  cursor: pointer;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
 
 /* Hero */
 .hero {
   padding: 6rem 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .hero h1 {
@@ -108,6 +139,7 @@ img {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -116,15 +148,17 @@ img {
   display: inline-block;
   padding: 0.6rem 1.25rem;
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--accent-contrast);
   border: 1px solid var(--accent);
   cursor: pointer;
   font: inherit;
+  font-weight: 600;
 }
 
 .btn-outline {
   background-color: transparent;
-  color: var(--accent);
+  color: var(--text);
+  border-color: var(--border);
 }
 
 /* About */
@@ -161,6 +195,7 @@ img {
 
 .project-card {
   border: 1px solid var(--border);
+  background-color: var(--surface);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -191,13 +226,21 @@ img {
 
 .form-group input,
 .form-group textarea {
-  padding: 0.5rem;
+  padding: 0.55rem;
   border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
   font: inherit;
+}
+
+.form-status {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .social-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
   text-decoration: underline;
 }
@@ -206,7 +249,7 @@ img {
 .placeholder-box {
   background-color: var(--surface);
   border: 1px dashed var(--border);
-  padding: 3rem 1rem;
+  padding: 2.5rem 1rem;
   text-align: center;
   color: var(--muted);
 }
