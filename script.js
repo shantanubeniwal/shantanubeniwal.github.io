@@ -144,6 +144,54 @@ if (siteNav) {
   updateActiveSectionFromScroll();
 }
 
+// Seamless infinite skills marquee (builds all strips from single #skills-source list)
+const skillsSource = document.getElementById("skills-source");
+const skillsMarquees = Array.from(document.querySelectorAll(".skills-marquee"));
+
+if (skillsSource && skillsMarquees.length > 0) {
+  const baseItems = Array.from(skillsSource.children).map((item) => item.cloneNode(true));
+
+  function buildMarquee(marquee) {
+    if (marquee.dataset.built === "true" || marquee.offsetWidth === 0 || baseItems.length === 0) {
+      return;
+    }
+
+    const track = marquee.querySelector(".skills-track");
+    if (!track) return;
+
+    const offset = Number(marquee.dataset.offset || 0) % baseItems.length;
+    const rotated = [...baseItems.slice(offset), ...baseItems.slice(0, offset)];
+
+    let list = track.querySelector(".skills-list");
+    if (!list) {
+      list = document.createElement("ul");
+      list.className = "skills-list";
+      rotated.forEach((item) => list.appendChild(item.cloneNode(true)));
+      track.appendChild(list);
+    }
+
+    while (list.offsetWidth < marquee.offsetWidth) {
+      rotated.forEach((item) => {
+        const extra = item.cloneNode(true);
+        extra.setAttribute("aria-hidden", "true");
+        list.appendChild(extra);
+      });
+    }
+
+    const trackClone = list.cloneNode(true);
+    trackClone.setAttribute("aria-hidden", "true");
+    track.appendChild(trackClone);
+    marquee.dataset.built = "true";
+  }
+
+  function syncSkillsMarquees() {
+    skillsMarquees.forEach(buildMarquee);
+  }
+
+  syncSkillsMarquees();
+  window.addEventListener("resize", syncSkillsMarquees);
+}
+
 // Theme toggle switch
 const themeToggle = document.getElementById("checkbox");
 const rootEl = document.documentElement;
